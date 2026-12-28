@@ -11,7 +11,7 @@ export default {
   logo: namlongLogo,
   tags: ["next", "sap", "ts24"],
   description:
-    "A mobile app and web platform for residents and property managers across Nam Long townships: fees, repair requests, amenity booking and daily operations in one system, integrated with SAP and TS24.",
+    "A mobile app and web platform for residents and property managers across Nam Long townships: fees, repair requests, amenity booking and daily operations in one system, integrated with SAP and TS24 for fees, invoices and payments.",
   live: "https://living.namlongvn.com/",
   components: [
     {
@@ -64,7 +64,7 @@ export default {
       type: "text",
       props: {
         title: "Resident App & Integrations",
-        text: "In the app, residents read township news, follow their fees, send requests with photos, book amenities and pay deposits, register visitors and look up the resident handbook. The system is integrated with SAP and TS24, linking day-to-day operations with the company's existing business systems.",
+        text: "In the app, residents read township news, follow their fees, send requests with photos, book amenities and pay deposits, register visitors and look up the resident handbook. The system is integrated with SAP and TS24 to handle fee-related work: issuing and importing invoices, and payments.",
       },
     },
     {

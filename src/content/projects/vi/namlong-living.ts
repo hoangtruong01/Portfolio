@@ -11,7 +11,7 @@ export default {
   logo: namlongLogo,
   tags: ["next", "sap", "ts24"],
   description:
-    "Nền tảng App và Web dành cho cư dân và ban quản lý tại các khu đô thị Nam Long: đóng phí, gửi yêu cầu sửa chữa, đặt tiện ích và vận hành dự án trên cùng một hệ thống, có tích hợp SAP và TS24.",
+    "Nền tảng App và Web dành cho cư dân và ban quản lý tại các khu đô thị Nam Long: đóng phí, gửi yêu cầu sửa chữa, đặt tiện ích và vận hành dự án trên cùng một hệ thống, tích hợp SAP và TS24 cho phần phí, hóa đơn và thanh toán.",
   live: "https://living.namlongvn.com/",
   components: [
     {
@@ -64,7 +64,7 @@ export default {
       type: "text",
       props: {
         title: "Ứng dụng cư dân & Tích hợp",
-        text: "Trên ứng dụng, cư dân xem tin tức khu đô thị, theo dõi các khoản phí, gửi yêu cầu kèm hình ảnh, đặt tiện ích và đặt cọc, đăng ký khách thăm, tra cứu sổ tay cư dân. Hệ thống được tích hợp với SAP và TS24, kết nối hoạt động vận hành hằng ngày với các hệ thống doanh nghiệp đang dùng.",
+        text: "Trên ứng dụng, cư dân xem tin tức khu đô thị, theo dõi các khoản phí, gửi yêu cầu kèm hình ảnh, đặt tiện ích và đặt cọc, đăng ký khách thăm, tra cứu sổ tay cư dân. Hệ thống tích hợp với SAP và TS24 để xử lý các nghiệp vụ liên quan đến phí: xuất, nhập hóa đơn và thanh toán.",
       },
     },
     {
