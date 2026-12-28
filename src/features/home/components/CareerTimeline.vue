@@ -133,7 +133,7 @@ onUnmounted(() => {
             <div class="timeline-card-inner">
               <div class="timeline-title-wrap">
                 <div class="timeline-title-row">
-                  <div v-if="item.logo" class="timeline-item-logo-box">
+                  <div v-if="item.logo" class="timeline-item-logo-box" :class="{ 'is-wide': item.wideLogo }">
                     <img :src="item.logo" :alt="locale === 'vi' ? item.title.vi : item.title.en" class="timeline-item-logo" />
                   </div>
                   <h3 class="timeline-title">
@@ -234,7 +234,7 @@ onUnmounted(() => {
             <div class="timeline-card-inner">
               <div class="timeline-title-wrap">
                 <div class="timeline-title-row">
-                  <div v-if="item.logo" class="timeline-item-logo-box">
+                  <div v-if="item.logo" class="timeline-item-logo-box" :class="{ 'is-wide': item.wideLogo }">
                     <img :src="item.logo" :alt="locale === 'vi' ? item.title.vi : item.title.en" class="timeline-item-logo" />
                   </div>
                   <h3 class="timeline-title">
@@ -333,7 +333,7 @@ onUnmounted(() => {
         <!-- ============================================== -->
         <div class="timeline-mob-content mobile-only">
           <div class="mob-header">
-            <div v-if="item.logo" class="mob-item-logo-box">
+            <div v-if="item.logo" class="mob-item-logo-box" :class="{ 'is-wide': item.wideLogo }">
               <img :src="item.logo" :alt="locale === 'vi' ? item.title.vi : item.title.en" class="mob-item-logo" />
             </div>
             <span class="mob-year">{{ item.year }}</span>
@@ -356,9 +356,12 @@ onUnmounted(() => {
 <style scoped lang="scss">
 .career-timeline {
   --timeline-accent: #c25400;
-  --timeline-badge-bg: rgba(194, 84, 0, 0.12);
-  --timeline-badge-text: #963b00;
-  --timeline-badge-border: rgba(194, 84, 0, 0.28);
+  --timeline-badge-bg: #fbdcbf;
+  --timeline-badge-text: #7a2f00;
+  --timeline-badge-border: #e3a878;
+  --timeline-card-bg: #faf5ec;
+  --timeline-card-border: #d3c3ab;
+  --timeline-card-text: #4a4234;
 
   position: relative;
   width: 100%;
@@ -366,11 +369,14 @@ onUnmounted(() => {
   padding: 2px 0 0 0;
 }
 
-:global(html.theme-dark) .career-timeline {
+html.theme-dark .career-timeline {
   --timeline-accent: #ff9d3b;
-  --timeline-badge-bg: rgba(255, 157, 59, 0.18);
-  --timeline-badge-text: #ffb86c;
-  --timeline-badge-border: rgba(255, 157, 59, 0.35);
+  --timeline-badge-bg: #4a2f16;
+  --timeline-badge-text: #ffc98f;
+  --timeline-badge-border: #7d5228;
+  --timeline-card-bg: #2a2620;
+  --timeline-card-border: #4a4338;
+  --timeline-card-text: #d3c7b6;
 }
 
 /* Visibility helpers */
@@ -428,6 +434,11 @@ onUnmounted(() => {
 
   @include mixins.mq("md") {
     gap: 12px;
+
+    /* Short laptop screens: keep all milestones inside one viewport */
+    @media (max-height: 820px) {
+      gap: 6px;
+    }
   }
 }
 
@@ -620,25 +631,25 @@ onUnmounted(() => {
   max-width: 220px;
   padding: 6px 10px;
   border-radius: 9px;
-  background: color-mix(in srgb, var(--color-beige-700) 32%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-text-300) 16%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  background: var(--timeline-card-bg);
+  border: 1px solid var(--timeline-card-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   transition:
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    background 0.25s ease;
+    border-color 0.25s ease;
   cursor: default;
 
   @include mixins.mq("md") {
-    max-width: 230px;
+    max-width: 240px;
+
+    @media (max-height: 820px) {
+      padding-block: 4px;
+    }
   }
 
   &:hover {
-    transform: translateY(-2px) scale(1.02);
-    background: color-mix(in srgb, var(--color-beige-700) 50%, transparent);
+    transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--timeline-accent) 45%, transparent);
     box-shadow: 0 4px 16px color-mix(in srgb, var(--timeline-accent) 12%, rgba(0, 0, 0, 0.05));
   }
@@ -646,7 +657,13 @@ onUnmounted(() => {
   &-inner {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
+
+    @include mixins.mq("md") {
+      @media (max-height: 820px) {
+        gap: 2px;
+      }
+    }
   }
 }
 
@@ -710,6 +727,29 @@ onUnmounted(() => {
   object-fit: cover;
 }
 
+/* Horizontal wordmark logos: same height as the square ones, width follows the logo */
+.timeline-item-logo-box.is-wide {
+  width: auto;
+  padding: 0 4px;
+
+  .timeline-item-logo {
+    width: auto;
+    height: 10px;
+    object-fit: contain;
+  }
+}
+
+.mob-item-logo-box.is-wide {
+  width: auto;
+  padding: 0 2px;
+
+  .mob-item-logo {
+    width: auto;
+    height: 7px;
+    object-fit: contain;
+  }
+}
+
 .mob-item-logo-box {
   width: 14px;
   height: 14px;
@@ -750,13 +790,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
-  font-size: 9px;
-  font-family: var(--font-tech);
+  gap: 3px 5px;
+  font-size: 10.5px;
+  font-family: var(--font-sans);
   font-weight: 700;
+  line-height: 1.25;
 
   @include mixins.mq("md") {
-    font-size: 9.5px;
+    font-size: 11px;
   }
 }
 
@@ -764,24 +805,29 @@ onUnmounted(() => {
   color: var(--timeline-badge-text);
   background: var(--timeline-badge-bg);
   border: 1px solid var(--timeline-badge-border);
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 4px;
-  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .timeline-company {
-  color: var(--color-text-300);
-  opacity: 0.95;
+  color: var(--timeline-card-text);
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 .timeline-desc {
-  font-size: 10.5px;
-  color: var(--color-text-300);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--timeline-card-text);
   line-height: 1.3;
-  margin-top: 1px;
 
   @include mixins.mq("md") {
-    font-size: 11px;
+    font-size: 11.5px;
+
+    @media (max-height: 820px) {
+      font-size: 11px;
+    }
   }
 }
 
@@ -833,8 +879,8 @@ onUnmounted(() => {
   align-items: center;
   flex-wrap: nowrap;
   gap: 3px;
-  font-size: 8px;
-  font-family: var(--font-tech);
+  font-size: 9px;
+  font-family: var(--font-sans);
   font-weight: 700;
   overflow: hidden;
 }
@@ -845,20 +891,23 @@ onUnmounted(() => {
   padding: 0 4px;
   border-radius: 3px;
   border: 1px solid var(--timeline-badge-border);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .mob-company {
-  color: var(--color-text-300);
-  opacity: 0.9;
+  color: var(--timeline-card-text);
+  font-size: 8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .mob-desc {
-  font-size: 8.5px;
-  color: var(--color-text-300);
-  line-height: 1.18;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--timeline-card-text);
+  line-height: 1.2;
   margin-top: 0;
   display: -webkit-box;
   -webkit-line-clamp: 1;

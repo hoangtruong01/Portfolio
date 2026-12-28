@@ -44,6 +44,12 @@ onUnmounted(() => {
     overflow: hidden;
     padding-top: var(--space-lg);
     padding-bottom: var(--space-lg);
+
+    /* Short laptop screens: keep the title clear of the fixed header */
+    @media (max-height: 820px) {
+      padding-top: 76px;
+      padding-bottom: var(--space-sm);
+    }
   }
 
   &-content {
@@ -66,6 +72,10 @@ onUnmounted(() => {
       grid-column: 1 / 7;
       max-width: 480px;
       gap: var(--space-sm);
+
+      @media (max-height: 820px) {
+        gap: var(--space-xs);
+      }
     }
 
     @include mixins.mq("lg") {
@@ -75,7 +85,7 @@ onUnmounted(() => {
 
     @include mixins.mq("xl") {
       grid-column: 2 / 6;
-      max-width: 500px;
+      max-width: 520px;
     }
   }
 
@@ -95,6 +105,16 @@ onUnmounted(() => {
 
     @include mixins.mq("xl") {
       font-size: var(--font-size-title-lg);
+    }
+
+    @include mixins.mq("md") {
+      @media (max-height: 820px) {
+        font-size: 36px;
+
+        :deep(br) {
+          display: none;
+        }
+      }
     }
   }
 }

@@ -1,5 +1,6 @@
 import edumeeLogo from "../assets/images/logos/edumee-logo.png";
 import ihouzzLogo from "../assets/images/logos/ihouzz-logo.png";
+import picoLogo from "../assets/images/logos/pico-logo.webp";
 
 export interface TimelineMilestone {
   id: string;
@@ -10,6 +11,7 @@ export interface TimelineMilestone {
     vi: string;
   };
   logo?: string;
+  wideLogo?: boolean; // horizontal wordmark: shown in full instead of cropped to a square
   role?: {
     en: string;
     vi: string;
@@ -27,6 +29,26 @@ export interface TimelineMilestone {
 }
 
 export const milestones: TimelineMilestone[] = [
+  {
+    id: "2026-pico",
+    year: "2026",
+    side: "left",
+    title: {
+      en: "Pico Solution",
+      vi: "Pico Solution",
+    },
+    logo: picoLogo,
+    wideLogo: true,
+    role: {
+      en: "BA, Tester & Implementation",
+      vi: "BA, Tester & Triển khai",
+    },
+    description: {
+      en: "Since Sep 2026: business analysis, testing and rollout.",
+      vi: "Từ 09/2026: phân tích nghiệp vụ, kiểm thử và triển khai.",
+    },
+    underlineStyle: "brush",
+  },
   {
     id: "2026-final-year",
     year: "2026",
