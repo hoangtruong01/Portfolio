@@ -24,7 +24,7 @@ watch(projectId, () => {
   <div class="project-hero grid">
     <div class="project-hero-top">
       <div class="project-hero-title-wrapper">
-        <div class="project-hero-title-row">
+        <div class="project-hero-title-row" :style="{ '--title-length': content.title.length }">
           <div v-if="content.logo" class="project-hero-logo-container">
             <img :src="content.logo" :alt="content.title" class="project-hero-logo" />
           </div>
@@ -120,19 +120,34 @@ watch(projectId, () => {
     gap: var(--space-sm);
   }
 
+  // Title and logo share one font-size: it shrinks with the title length so the name
+  // stays on one line, down to a floor where long names wrap instead of being cut off.
   &-title-row {
+    --title-max: var(--font-size-title-lg);
+    --logo-size: 38px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-xs);
+    font-size: clamp(
+      34px,
+      calc((100cqi - var(--logo-size) - var(--space-sm)) / (var(--title-length) * 0.61)),
+      var(--title-max)
+    );
+    line-height: var(--line-height-title);
+    padding-bottom: 0.14em; // room for descenders (g, y)
 
     @include mixins.mq("md") {
+      --title-max: var(--font-size-title-xl);
+      --logo-size: 50px;
       gap: var(--space-sm);
     }
   }
 
   &-logo-container {
-    width: 38px;
-    height: 38px;
+    --logo-fit: min(var(--logo-size), 1lh); // never taller than the title line
+    width: var(--logo-fit);
+    height: var(--logo-fit);
+    margin-top: calc((1lh - var(--logo-fit)) / 2); // centred on the first line
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
@@ -145,8 +160,6 @@ watch(projectId, () => {
     animation: project-hero-logo-visible 0.5s var(--ease-smooth);
 
     @include mixins.mq("md") {
-      width: 50px;
-      height: 50px;
       border-radius: 13px;
     }
   }
@@ -169,15 +182,11 @@ watch(projectId, () => {
   }
 
   &-title {
-    font-size: var(--font-size-title-lg);
+    font-size: inherit;
     color: var(--color-text-400);
-    line-height: var(--line-height-title);
+    line-height: inherit;
     transform: translateY(0%);
     animation: project-hero-title-visible 0.5s var(--ease-smooth);
-
-    @include mixins.mq("md") {
-      font-size: var(--font-size-title-xl);
-    }
 
     @keyframes project-hero-title-visible {
       from {
@@ -189,7 +198,8 @@ watch(projectId, () => {
     }
 
     &-wrapper {
-      overflow: hidden;
+      container-type: inline-size;
+      clip-path: inset(0 -16px -8px); // masks the title reveal without cutting the logo shadow
     }
   }
 

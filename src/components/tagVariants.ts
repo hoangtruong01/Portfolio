@@ -19,7 +19,9 @@ export type TagVariant =
   | "nuxt"
   | "maps"
   | "flutter"
-  | "typescript";
+  | "typescript"
+  | "sap"
+  | "ts24";
 
 export const tagLabels = {
   three: "Three.js",
@@ -43,4 +45,6 @@ export const tagLabels = {
   maps: "Google Maps",
   flutter: "Flutter",
   typescript: "TypeScript",
+  sap: "SAP",
+  ts24: "TS24",
 } as const satisfies Record<TagVariant, string>;

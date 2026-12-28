@@ -107,6 +107,16 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
       color: #0b2f3f;
     }
 
+    &-sap {
+      background-color: #0070b1;
+      color: white;
+    }
+
+    &-ts24 {
+      background-color: #a3282f;
+      color: white;
+    }
+
     &-typescript {
       background-color: #3178c6;
       color: white;
